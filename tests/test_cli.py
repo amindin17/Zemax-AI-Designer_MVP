@@ -21,7 +21,7 @@ class CommandLineTests(unittest.TestCase):
     def test_list_and_check_include_both_opticstudio_modes(self):
         listing, _ = self.command("list")
         preview, _ = self.command("check")
-        for name in ("singlet", "optos_slo", "polygon_scanner", "interferometer"):
+        for name in ("singlet", "relay_4f", "optos_slo", "polygon_scanner", "interferometer"):
             with self.subTest(design=name):
                 self.assertIn(name, listing)
                 self.assertIn(f"Checking {name}", preview)

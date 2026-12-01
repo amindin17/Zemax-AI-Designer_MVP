@@ -50,16 +50,22 @@ Run `python -m system_design check DESIGN` for a preview, then
 | Design | Mode | What it demonstrates | Guide |
 |---|---|---|---|
 | `singlet` | Sequential | Three fields and wavelengths through a single N-BK7 lens | [GUI exercises](docs/learn_zemax_opticstudio.pdf) |
+| `relay_4f` | Sequential | A 1× inverted image with two 40 mm N-BK7 lenses and a marked Fourier plane | [Python design](my_designs/relay_4f.py) |
 | `optos_slo` | Sequential | Two scanners, a 4f relay and an ellipsoidal mirror conjugating the galvo and eye pupil | [SLO geometry and pupil scan](docs/optos_slo.md) |
 | `polygon_scanner` | Non-sequential | Whole-wheel rotation, a slit, a 4f relay, a 2× objective and detector flux | [Polygon configurations](docs/polygon_nsc.md) |
 | `interferometer` | Non-sequential | A Michelson with a coherent camera and angle, Z and thickness sweeps at 850 and 1300 nm | [Interferometer and fringes](docs/interferometer.md) |
 
 ```powershell
+python -m system_design build relay_4f
 python -m system_design build polygon_scanner --angles-deg=0,-2,2
 python -m system_design scan-optos
 python -m system_design optimise-optos
 python -m system_design fringes
 ```
+
+The 4f example saves `output/relay_4f.zmx` and reports chief rays at the
+Fourier and image planes. Edit the two focal lengths at the top of the
+design file to change the paraxial magnification, which is −f₂/f₁.
 
 The polygon command creates three native configurations. The SLO scan and
 relay optimiser use standalone OpticStudio and write their results to
